@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos de Matemática — AlfaUnipac</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1D9E75;
+    --verde-claro: #E1F5EE;
+    --verde-escuro: #085041;
+    --roxo: #7F77DD;
+    --roxo-claro: #EEEDFE;
+    --roxo-escuro: #26215C;
+    --laranja: #E8792A;
+    --laranja-claro: #FEF0E6;
+    --azul: #3B82F6;
+    --azul-claro: #EFF6FF;
+    --cinza: #F5F5F0;
+    --cinza-texto: #6B7280;
+    --escuro: #1A1A2E;
+    --branco: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #F0EDE6;
+    color: var(--escuro);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--escuro);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--verde);
+    opacity: 0.15;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: var(--roxo);
+    opacity: 0.2;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--verde);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+  }
+  .header p {
+    margin-top: 8px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    position: relative;
+    z-index: 1;
+  }
+  .header-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-dots span {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+  }
+  .header-dots span:nth-child(2) { background: var(--verde); }
+
+  /* NAVEGAÇÃO MÓDULOS */
+  .nav-modulos {
+    display: flex;
+    gap: 8px;
+    padding: 1.5rem 2rem 0;
+    max-width: 900px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    color: var(--cinza-texto);
+    border-color: #ddd;
+  }
+  .nav-btn.ativo-verde { background: var(--verde); color: white; border-color: var(--verde); }
+  .nav-btn.ativo-roxo { background: var(--roxo); color: white; border-color: var(--roxo); }
+  .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+  /* CONTAINER */
+  .container { max-width: 900px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
+
+  /* SEÇÃO */
+  .secao { display: none; animation: fadeIn 0.4s ease; }
+  .secao.ativa { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CARD MÓDULO TÍTULO */
+  .modulo-titulo-card {
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .modulo-titulo-card.verde { background: var(--verde); }
+  .modulo-titulo-card.roxo { background: var(--roxo); }
+  .modulo-icone-grande {
+    font-size: 3rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .modulo-titulo-card h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: white;
+  }
+  .modulo-titulo-card p {
+    color: rgba(255,255,255,0.8);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  /* CARDS DE CONTEÚDO */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .card-titulo {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-titulo.verde { color: var(--verde-escuro); }
+  .card-titulo.roxo { color: var(--roxo-escuro); }
+  .card-titulo span { font-size: 1.2rem; }
+
+  /* REPRESENTAÇÕES */
+  .repr-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 1rem 0;
+  }
+  .repr-item {
+    text-align: center;
+    border-radius: 14px;
+    padding: 1rem;
+  }
+  .repr-item.verde { background: var(--verde-claro); }
+  .repr-item.roxo { background: var(--roxo-claro); }
+  .repr-item.laranja { background: var(--laranja-claro); }
+  .repr-valor {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .repr-item.verde .repr-valor { color: var(--verde-escuro); }
+  .repr-item.roxo .repr-valor { color: var(--roxo-escuro); }
+  .repr-item.laranja .repr-valor { color: #7A3800; }
+  .repr-nome {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+  }
+  .repr-desc {
+    font-size: 12px;
+    margin-top: 4px;
+    opacity: 0.65;
+    line-height: 1.4;
+  }
+
+  /* FÓRMULA */
+  .formula {
+    border-radius: 14px;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 1rem 0;
+  }
+  .formula.verde { background: var(--verde-claro); color: var(--verde-escuro); }
+  .formula.roxo { background: var(--roxo-claro); color: var(--roxo-escuro); }
+
+  /* PASSOS */
+  .passos { list-style: none; }
+  .passo {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .passo-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800;
+    flex-shrink: 0;
+    color: white;
+  }
+  .passo-num.verde { background: var(--verde); }
+  .passo-num.roxo { background: var(--roxo); }
+  .passo-texto { font-size: 15px; line-height: 1.6; padding-top: 4px; }
+  .passo-texto strong { font-weight: 800; }
+
+  /* EXEMPLO DESTAQUE */
+  .exemplo-box {
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    margin: 10px 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .exemplo-box.verde { background: var(--verde-claro); border-left: 4px solid var(--verde); color: var(--verde-escuro); }
+  .exemplo-box.roxo { background: var(--roxo-claro); border-left: 4px solid var(--roxo); color: var(--roxo-escuro); }
+  .exemplo-box.laranja { background: var(--laranja-claro); border-left: 4px solid var(--laranja); color: #7A3800; }
+
+  /* ATENÇÃO */
+  .atencao {
+    background: #FFFBEB;
+    border: 1.5px solid #FCD34D;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #78350F;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 1rem 0;
+  }
+  .atencao-icone { font-size: 1.3rem; flex-shrink: 0; }
+
+  /* ILUSTRAÇÕES SVG */
+  .ilustracao { text-align: center; margin: 1rem 0; }
+  .ilustracao svg { max-width: 100%; }
+
+  /* GRID 2 COLUNAS */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } .repr-grid { grid-template-columns: 1fr; } }
+
+  /* MINI CARD */
+  .mini-card {
+    background: var(--cinza);
+    border-radius: 14px;
+    padding: 1rem;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .mini-card-titulo { font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+
+  /* DICA PROFESSOR */
+  .dica-prof {
+    background: var(--escuro);
+    color: white;
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .dica-prof-titulo { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--verde); margin-bottom: 8px; }
+
+  /* SEPARADOR */
+  .sep { height: 1px; background: #EBEBEB; margin: 1.5rem 0; }
+
+  /* FRAÇÃO VISUAL */
+  .fracao-visual {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.2;
+    vertical-align: middle;
+    margin: 0 6px;
+  }
+  .fracao-visual .num { border-bottom: 3px solid currentColor; padding-bottom: 2px; }
+  .fracao-visual .den { padding-top: 2px; }
+
+  /* PIZZA SVG */
+  .pizza-wrap { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin: 1rem 0; }
+
+  /* RODAPÉ */
+  .footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--cinza-texto);
+    border-top: 1px solid #ddd;
+    background: white;
+    margin-top: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-badge">2º Ciclo — Administração</div>
+  <h1>📐 Fundamentos de Matemática</h1>
+  <p>Roteiro 02 · Disciplina 4 · AlfaUnipac</p>
+  <div class="header-dots">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
+<div class="nav-modulos">
+  <button class="nav-btn ativo-verde" onclick="mostrar('mod3', this, 'ativo-verde')">📊 Módulo 03 — Porcentagem</button>
+  <button class="nav-btn" onclick="mostrar('mod4', this, 'ativo-roxo')">🍕 Módulo 04 — Frações</button>
+</div>
+
+<div class="container">
+
+  <!-- ===================== MÓDULO 03 ===================== -->
+  <div id="mod3" class="secao ativa">
+
+    <div class="modulo-titulo-card verde">
+      <div class="modulo-icone-grande">📊</div>
+      <div>
+        <h2>Módulo 03 — Porcentagem</h2>
+        <p>Entenda o que é, como representar e como calcular porcentagem no dia a dia</p>
+      </div>
+    </div>
+
+    <!-- O QUE É -->
+    <div class="card">
+      <div class="card-titulo verde"><span>💡</span> O que é porcentagem?</div>
+      <p style="font-size:15px; line-height:1.8; margin-bottom:1rem;">
+        <strong>Porcentagem</strong> vem do latim <em>"per centum"</em>, que significa <strong>"por cem"</strong>. Usamos o símbolo <strong>%</strong> para representar uma parte de um todo dividido em 100 partes iguais.
+      </p>
+      <p style="font-size:15px; line-height:1.8;">
+        Ela aparece no dia a dia em tudo: desconto numa loja, imposto no produto, juros de um empréstimo, previsão do tempo com 70% de chance de chuva...
+      </p>
+
+      <!-- ILUSTRAÇÃO 100 QUADRADINHOS -->
+      <div class="ilustracao" style="margin-top:1.2rem;">
+        <svg width="340" height="120" viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Grade 10x10 = 100 quadradinhos -->
+          <g id="grade">
+            <!-- Renderizados via script abaixo -->
+          </g>
+          <text x="170" y="112" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11" fill="#6B7280">Cada quadradinho = 1% do total (100 quadradinhos = 100%)</text>
+        </svg>
+        <svg id="grade100" width="340" height="96" viewBox="0 0 340 96" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;">
+        </svg>
+        <p style="font-size:12px; color:#6B7280; margin-top:4px;">Os quadradinhos verdes representam <strong style="color:#085041;">20% (20 de 100)</strong></p>
+      </div>
+    </div>
+
+    <!-- 3 FORMAS DE REPRESENTAR -->
+    <div class="card">
+      <div class="card-titulo verde"><span>🔄</span> As 3 formas de representar porcentagem</div>
+      <div class="repr-grid">
+        <div class="repr-item verde">
+          <div class="repr-valor">
+            <span style="font-size:1.1rem;">15</span><br>
+            <span style="display:block; height:2px; background:#1D9E75; margin:2px 12px;"></span>
+            <span style="font-size:1.1rem;">100</span>
+          </div>
+          <div class="repr-nome">Razão Centesimal</div>
+          <div class="repr-desc">Fração com denominador 100</div>
+        </div>
+        <div class="repr-item laranja">
+          <div class="repr-valor">0,15</div>
+          <div class="repr-nome">Taxa Unitária</div>
+          <div class="repr-desc">Resultado de 15 ÷ 100</div>
+        </div>
+        <div class="repr-item roxo">
+          <div class="repr-valor">15%</div>
+          <div class="repr-nome">Taxa Percentual</div>
+          <div class="repr-desc">0,15 × 100 = 15%</div>
+        </div>
+      </div>
+      <div class="atencao">
+        <div class="atencao-icone">💡</div>
+        <div><strong>Dica rápida:</strong> Para transformar qualquer porcentagem em decimal, basta mover a vírgula dois lugares para a esquerda. <strong>35%</strong> → <strong>0,35</strong> &nbsp;|&nbsp; <strong>12,5%</strong> → <strong>0,125</strong> &nbsp;|&nbsp; <strong>7%</strong> → <strong>0,07</strong></div>
+      </div>
+    </div>
+
+    <!-- COMO CALCULAR -->
+    <div class="card">
+      <div class="card-titulo verde"><span>🧮</span> Como calcular porcentagem — passo a passo</div>
+      <ul class="passos">
+        <li class="passo">
+          <div class="passo-num verde">1</div>
+          <div class="passo-texto"><strong>Pegue o percentual e divida por 100</strong> para transformá-lo em decimal.<br>Exemplo: 20% ÷ 100 = <strong>0,20</strong></div>
+        </li>
+        <li class="passo">
+          <div class="passo-num verde">2</div>
+          <div class="passo-texto"><strong>Multiplique o valor total</strong> pelo decimal que você encontrou.<br>Exemplo: R$ 1.200,00 × 0,20 = <strong>R$ 240,00</strong></div>
+        </li>
+        <li class="passo">
+          <div class="passo-num verde">3</div>
+          <div class="passo-texto"><strong>Pronto!</strong> R$ 240,00 é 20% de R$ 1.200,00.</div>
+        </li>
+      </ul>
+
+      <div class="formula verde">Resultado = Valor Total × (% ÷ 100)</div>
+
+      <!-- ILUSTRAÇÃO CALCULADORA -->
+      <div class="ilustracao">
+        <svg width="420" height="90" viewBox="0 0 420 90" xmlns="http://www.w3.org/2000/svg">
+          <!-- Caixa valor total -->
+          <rect x="0" y="20" width="110" height="50" rx="10" fill="#E1F5EE"/>
+          <text x="55" y="40" text-anchor="middle" font-family="Nunito,sans-serif" font-size="10" fill="#085041" font-weight="700">VALOR TOTAL</text>
+          <text x="55" y="58" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="16" fill="#085041" font-weight="800">R$ 1.200</text>
+
+          <!-- × -->
+          <text x="128" y="50" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="22" fill="#1D9E75" font-weight="800">×</text>
+
+          <!-- caixa porcentagem -->
+          <rect x="145" y="20" width="110" height="50" rx="10" fill="#FAEEDA"/>
+          <text x="200" y="40" text-anchor="middle" font-family="Nunito,sans-serif" font-size="10" fill="#7A3800" font-weight="700">PORCENTAGEM</text>
+          <text x="200" y="58" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="16" fill="#7A3800" font-weight="800">20% = 0,20</text>
+
+          <!-- = -->
+          <text x="273" y="50" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="22" fill="#1D9E75" font-weight="800">=</text>
+
+          <!-- caixa resultado -->
+          <rect x="290" y="10" width="130" height="70" rx="10" fill="#1D9E75"/>
+          <text x="355" y="36" text-anchor="middle" font-family="Nunito,sans-serif" font-size="10" fill="rgba(255,255,255,0.8)" font-weight="700">RESULTADO (20%)</text>
+          <text x="355" y="60" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="20" fill="white" font-weight="800">R$ 240,00</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- EXEMPLOS COTIDIANO -->
+    <div class="card">
+      <div class="card-titulo verde"><span>🛒</span> Exemplos do cotidiano para usar em sala</div>
+      <div class="exemplo-box verde">
+        <strong>🏷️ Desconto numa loja:</strong> Uma blusa custa R$ 80,00 e está com 25% de desconto.<br>
+        25% de R$ 80 = R$ 80 × 0,25 = <strong>R$ 20,00 de desconto</strong> → Paga <strong>R$ 60,00</strong>
+      </div>
+      <div class="exemplo-box laranja">
+        <strong>🧾 Imposto no produto:</strong> Um produto custa R$ 500,00 e tem 10% de imposto.<br>
+        10% de R$ 500 = R$ 500 × 0,10 = <strong>R$ 50,00 de imposto</strong> → Valor final: <strong>R$ 550,00</strong>
+      </div>
+      <div class="exemplo-box verde">
+        <strong>🌧️ Previsão do tempo:</strong> 70% de chance de chuva significa que em 100 dias com esse clima, 70 deles choveriam.
+      </div>
+    </div>
+
+    <div class="dica-prof">
+      <div class="dica-prof-titulo">📋 Pergunta?</div>
+      "Quanto é 10% de R$ 200?" — é simples e todo mundo consegue. Depois aumente: 15%, 20%, 25%. 
+    </div>
+
+  </div>
+
+  <!-- ===================== MÓDULO 04 ===================== -->
+  <div id="mod4" class="secao">
+
+    <div class="modulo-titulo-card roxo">
+      <div class="modulo-icone-grande">🍕</div>
+      <div>
+        <h2>Módulo 04 — Frações</h2>
+        <p>Números fracionários e as 4 operações: adição, subtração, multiplicação e divisão</p>
+      </div>
+    </div>
+
+    <!-- O QUE É FRAÇÃO -->
+    <div class="card">
+      <div class="card-titulo roxo"><span>🔢</span> O que é um número fracionário?</div>
+      <p style="font-size:15px; line-height:1.8; margin-bottom:1rem;">
+        Quando precisamos representar <strong>uma parte de um todo</strong> — e não um número inteiro — usamos as <strong>frações</strong>. Uma fração tem duas partes:
+      </p>
+
+      <!-- ILUSTRAÇÃO FRAÇÃO -->
+      <div class="ilustracao">
+        <svg width="320" height="100" viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">
+          <!-- Fração grande -->
+          <rect x="60" y="10" width="200" height="80" rx="14" fill="#EEEDFE"/>
+          <text x="160" y="44" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="28" fill="#26215C" font-weight="800">m</text>
+          <rect x="90" y="55" width="140" height="3" rx="2" fill="#7F77DD"/>
+          <text x="160" y="82" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="28" fill="#26215C" font-weight="800">n</text>
+          <!-- Setas -->
+          <line x1="55" y1="38" x2="92" y2="38" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="5" y="42" font-family="Nunito,sans-serif" font-size="11" fill="#534AB7" font-weight="700">NUMERADOR</text>
+          <line x1="55" y1="76" x2="92" y2="76" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="0" y="80" font-family="Nunito,sans-serif" font-size="11" fill="#534AB7" font-weight="700">DENOMINADOR</text>
+        </svg>
+      </div>
+
+      <div class="grid2">
+        <div class="mini-card" style="background:#EEEDFE;">
+          <div class="mini-card-titulo" style="color:#26215C;">Numerador (m)</div>
+          <p style="font-size:13px; color:#534AB7;">Diz <strong>quantas partes você tem</strong> do todo.</p>
+        </div>
+        <div class="mini-card" style="background:#EEEDFE;">
+          <div class="mini-card-titulo" style="color:#26215C;">Denominador (n)</div>
+          <p style="font-size:13px; color:#534AB7;">Diz <strong>em quantas partes o todo foi dividido</strong>.</p>
+        </div>
+      </div>
+
+      <!-- PIZZA ILUSTRAÇÃO -->
+      <div style="margin-top:1rem;">
+        <p style="font-size:14px; line-height:1.7; margin-bottom:0.75rem;"><strong>Exemplo com pizza:</strong> Uma pizza foi cortada em <strong>8 pedaços iguais</strong>. Você comeu <strong>3 pedaços</strong>. Você comeu 3/8 da pizza.</p>
+        <div class="pizza-wrap">
+          <svg width="130" height="130" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="65" cy="65" r="60" fill="#FEF3C7" stroke="#FCD34D" stroke-width="2"/>
+            <!-- 8 fatias: linhas -->
+            <line x1="65" y1="5" x2="65" y2="125" stroke="#FCD34D" stroke-width="1.5"/>
+            <line x1="5" y1="65" x2="125" y2="65" stroke="#FCD34D" stroke-width="1.5"/>
+            <line x1="22.6" y1="22.6" x2="107.4" y2="107.4" stroke="#FCD34D" stroke-width="1.5"/>
+            <line x1="107.4" y1="22.6" x2="22.6" y2="107.4" stroke="#FCD34D" stroke-width="1.5"/>
+            <!-- 3 fatias coloridas (comidas) -->
+            <path d="M65,65 L65,5 A60,60 0 0,1 107.4,22.6 Z" fill="#E8792A" opacity="0.85"/>
+            <path d="M65,65 L107.4,22.6 A60,60 0 0,1 125,65 Z" fill="#E8792A" opacity="0.7"/>
+            <path d="M65,65 L125,65 A60,60 0 0,1 107.4,107.4 Z" fill="#E8792A" opacity="0.55"/>
+            <!-- Círculo centro -->
+            <circle cx="65" cy="65" r="8" fill="white" stroke="#FCD34D" stroke-width="1.5"/>
+            <text x="65" y="150" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" fill="#78350F" font-weight="700">3/8 comidos</text>
+          </svg>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:8px; font-size:14px; line-height:1.7;">
+            <div style="display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:16px;height:16px;background:#E8792A;border-radius:3px;"></span> 3 pedaços comidos (numerador)</div>
+            <div style="display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:16px;height:16px;background:#FEF3C7;border:2px solid #FCD34D;border-radius:3px;"></span> 8 pedaços no total (denominador)</div>
+            <div class="formula roxo" style="margin:4px 0; font-size:1.3rem;">3/8 da pizza</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <!-- ADIÇÃO E SUBTRAÇÃO -->
+    <div class="card">
+      <div class="card-titulo roxo"><span>➕➖</span> A) Adição e subtração de frações</div>
+
+      <div class="atencao">
+        <div class="atencao-icone">⚠️</div>
+        <div><strong>Regra principal:</strong> Só é possível somar ou subtrair frações quando os denominadores são iguais. Se forem diferentes, primeiro precisamos igualar usando o <strong>MMC (Mínimo Múltiplo Comum)</strong>.</div>
+      </div>
+
+      <!-- CASO 1: DENOMINADORES IGUAIS -->
+      <p style="font-size:14px; font-weight:800; color:#7F77DD; margin:1rem 0 8px;">Caso 1 — Denominadores iguais (fácil!)</p>
+      <ul class="passos">
+        <li class="passo">
+          <div class="passo-num roxo">1</div>
+          <div class="passo-texto">Os denominadores já são iguais? Ótimo! <strong>Some ou subtraia apenas os numeradores</strong>, mantendo o denominador.</div>
+        </li>
+      </ul>
+      <div class="exemplo-box roxo">3/8 + 2/8 = (3+2)/8 = <strong>5/8</strong> &nbsp;|&nbsp; 7/10 − 3/10 = (7−3)/10 = <strong>4/10</strong></div>
+
+      <!-- CASO 2: DENOMINADORES DIFERENTES -->
+      <p style="font-size:14px; font-weight:800; color:#7F77DD; margin:1rem 0 8px;">Caso 2 — Denominadores diferentes (usa o MMC)</p>
+      <ul class="passos">
+        <li class="passo">
+          <div class="passo-num roxo">1</div>
+          <div class="passo-texto">Calcule o <strong>MMC</strong> entre os denominadores.<br>Exemplo: 5/8 + 1/2 − 7/16 → MMC(8, 2, 16) = <strong>16</strong></div>
+        </li>
+        <li class="passo">
+          <div class="passo-num roxo">2</div>
+          <div class="passo-texto"><strong>Divida o MMC por cada denominador</strong> e multiplique pelo numerador correspondente.<br>16÷8×5 = <strong>10</strong> &nbsp;|&nbsp; 16÷2×1 = <strong>8</strong> &nbsp;|&nbsp; 16÷16×7 = <strong>7</strong></div>
+        </li>
+        <li class="passo">
+          <div class="passo-num roxo">3</div>
+          <div class="passo-texto">Junte tudo com o MMC como denominador: (10 + 8 − 7) / 16 = <strong>11/16</strong></div>
+        </li>
+      </ul>
+      <div class="formula roxo">5/8 + 1/2 − 7/16 = (10 + 8 − 7)/16 = <strong>11/16</strong></div>
+    </div>
+
+    <!-- MULTIPLICAÇÃO -->
+    <div class="card">
+      <div class="card-titulo roxo"><span>✖️</span> B) Multiplicação de frações</div>
+      <p style="font-size:15px; line-height:1.8; margin-bottom:1rem;">Na multiplicação é mais simples: <strong>numerador com numerador</strong> e <strong>denominador com denominador</strong>. Não precisa igualar nada!</p>
+
+      <div class="formula roxo">a/b × c/d = (a × c) / (b × d)</div>
+
+      <ul class="passos">
+        <li class="passo">
+          <div class="passo-num roxo">1</div>
+          <div class="passo-texto">Multiplique os numeradores entre si: 4 × 7 = <strong>28</strong></div>
+        </li>
+        <li class="passo">
+          <div class="passo-num roxo">2</div>
+          <div class="passo-texto">Multiplique os denominadores entre si: 5 × 3 = <strong>15</strong></div>
+        </li>
+        <li class="passo">
+          <div class="passo-num roxo">3</div>
+          <div class="passo-texto">Resultado: 4/5 × 7/3 = <strong>28/15</strong></div>
+        </li>
+      </ul>
+
+      <div class="exemplo-box roxo">Com 3 frações funciona igual: 4/5 × 7/3 × 3/5 = (4×7×3)/(5×3×5) = <strong>84/75</strong><br>A lógica é sempre a mesma, independente de quantas frações forem!</div>
+    </div>
+
+    <!-- DIVISÃO -->
+    <div class="card">
+      <div class="card-titulo roxo"><span>➗</span> C) Divisão de frações</div>
+      <p style="font-size:15px; line-height:1.8; margin-bottom:1rem;">Dividir uma fração por outra é o mesmo que <strong>multiplicar pela fração invertida</strong>. Inverter = trocar o numerador com o denominador.</p>
+
+      <div class="formula roxo">(a/b) ÷ (c/d) = (a/b) × (d/c)</div>
+
+      <ul class="passos">
+        <li class="passo">
+          <div class="passo-num roxo">1</div>
+          <div class="passo-texto"><strong>Mantenha</strong> a primeira fração como está.</div>
+        </li>
+        <li class="passo">
+          <div class="passo-num roxo">2</div>
+          <div class="passo-texto"><strong>Troque o ÷ por ×.</strong></div>
+        </li>
+        <li class="passo">
+          <div class="passo-num roxo">3</div>
+          <div class="passo-texto"><strong>Inverta a segunda fração</strong> (vire de cabeça pra baixo): c/d vira d/c.</div>
+        </li>
+        <li class="passo">
+          <div class="passo-num roxo">4</div>
+          <div class="passo-texto">Multiplique normalmente!</div>
+        </li>
+      </ul>
+
+      <div class="sep"></div>
+
+      <p style="font-size:14px; font-weight:800; color:#7F77DD; margin-bottom:8px;">Fração como número decimal</p>
+      <p style="font-size:14px; line-height:1.7; margin-bottom:8px;">Você pode representar qualquer fração como número decimal. Basta <strong>dividir o numerador pelo denominador</strong>.</p>
+      <div class="exemplo-box roxo">
+        3/2 = 3 ÷ 2 = <strong>1,5</strong><br>
+        5/16 = 5 ÷ 16 = <strong>0,3125</strong>
+      </div>
+    </div>
+
+    <!-- CONEXÃO COM PORCENTAGEM -->
+    <div class="card">
+      <div class="card-titulo roxo"><span>🔗</span> Conexão entre fração e porcentagem</div>
+      <p style="font-size:15px; line-height:1.8; margin-bottom:1rem;">
+        A porcentagem nada mais é do que uma fração com denominador 100 — uma <strong>fração centesimal</strong>!
+      </p>
+      <div class="grid2">
+        <div class="exemplo-box roxo" style="text-align:center; font-size:1.1rem;">
+          <strong>20%</strong><br>= 20/100<br>= 0,20
+        </div>
+        <div class="exemplo-box verde" style="text-align:center; font-size:1.1rem;">
+          <strong>13%</strong><br>= 13/100<br>= 0,13
+        </div>
+      </div>
+      <p style="font-size:14px; line-height:1.7; margin-top:10px;">Por isso, quando você faz 20% de R$ 1.200, está calculando a fração 20/100 do valor, o que equivale a multiplicar por 0,20.</p>
+    </div>
+
+    <div class="dica-prof">
+      <div class="dica-prof-titulo">📋 Dica para o mediador — sequência sugerida</div>
+      <strong>1.</strong> Comece com a pizza ou bolo dividido em partes — algo visual e concreto.<br>
+      <strong>2.</strong> Mostre as operações uma de cada vez, com exemplo no quadro antes de passar aos alunos.<br>
+      <strong>3.</strong> Conecte fração com porcentagem (20% = 20/100 = 0,20).<br>
+      <strong>4.</strong> Só após ambos os módulos explicados, apresente o desafio da semana.
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  AlfaUnipac · 2º Ciclo de Administração · Disciplina 4 — Fundamentos de Matemática · Roteiro 02
+</div>
+
+<script>
+  // Gera grade 10x10 de quadradinhos
+  const svg = document.getElementById('grade100');
+  const cols = 10, rows = 10, size = 28, gap = 5;
+  const totalW = cols * (size + gap) - gap;
+  const offsetX = (340 - totalW) / 2;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const idx = r * cols + c;
+      const x = offsetX + c * (size + gap);
+      const y = r * (size + gap);
+      const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      rect.setAttribute('x', x);
+      rect.setAttribute('y', y);
+      rect.setAttribute('width', size);
+      rect.setAttribute('height', size);
+      rect.setAttribute('rx', 4);
+      rect.setAttribute('fill', idx < 20 ? '#1D9E75' : '#E1F5EE');
+      svg.appendChild(rect);
+    }
+  }
+  svg.setAttribute('viewBox', `0 0 340 ${rows*(size+gap)-gap}`);
+  svg.setAttribute('height', rows*(size+gap)-gap);
+
+  // Troca de módulos
+  function mostrar(id, btn, classeAtiva) {
+    document.querySelectorAll('.secao').forEach(s => s.classList.remove('ativa'));
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.remove('ativo-verde','ativo-roxo');
+    });
+    document.getElementById(id).classList.add('ativa');
+    btn.classList.add(classeAtiva);
+  }
+</script>
+</body>
+</html>
